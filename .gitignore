@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
+node_modules/
+
+# Local backups & working notes (contains local path)
+backup-*/
+PROGRESS.md
+
+
+
+
+
+
+
+
+
+
+
