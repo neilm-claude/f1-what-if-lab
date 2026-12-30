@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 What-If Lab · Rewrite History</title>
+  <meta name="description" content="Interactive Formula One counterfactual simulator: move drivers, flip historic races, compare real vs what-if title fights, and view driver portraits from 1950 to 2026." />
+  <meta name="theme-color" content="#f6f4ef" />
+  <meta property="og:title" content="F1 What-If Lab · Rewrite History" />
+  <meta property="og:description" content="One driver move changes everything. Simulate full F1 seasons, flip classic title fights, and explore detailed race reports." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Cpath d='M12 48L26 16H40L26 48H12Z' fill='%23c81e1e'/%3E%3Cpath d='M36 48L46 24H54L44 48H36Z' fill='%23f6f4ef'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Space Grotesk (headings), Instrument Serif italic (hero hook), Barlow Condensed (broadcast F1 numbers), Plus Jakarta Sans (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Kept empty for compatibility; visually hidden in style.css -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Minimal editorial masthead -->
+  <header class="topbar">
+    <span class="brand">The F1 What-If Lab</span>
+    <span class="badge">Condition-based Sim</span>
+  </header>
+
+  <!-- Left-aligned sports-magazine main column -->
+  <main class="hero wl-hero">
+    <p class="eyebrow">Formula One's Counterfactual Engine</p>
+
+    <h1 class="hook">
+      What if <span class="italic-accent">history</span> had gone
+      <span class="italic-accent">different?</span>
+    </h1>
+
+    <p class="subtitle">
+      One driver move changes everything. Pick a timeline, run the season, and see who actually wins.
+    </p>
+
+    <!-- Single clear question box + racing-red Run Season button -->
+    <form class="prompt-pill" id="chat-form" autocomplete="off">
+      <input
+        type="text"
+        id="prompt-input"
+        placeholder="Ask any F1 what-if, e.g. Hamilton to Ferrari in 2015..."
+        aria-label="Ask an F1 what-if question"
+      />
+      <button type="submit" class="simulate-btn">Run Season</button>
+    </form>
+
+    <!-- Three examples as editorial story cards -->
+    <div class="chips story-grid" aria-label="Example prompts">
+      <button type="button" class="chip story-card" data-prompt="What if Alonso signed for Red Bull in 2010?">
+        <span class="story-season">2010</span>
+        <strong class="story-title">Alonso at Red Bull (2010)</strong>
+        <span class="story-twist">Pairs Alonso with Vettel — Webber loses his seat and Räikkönen stays at Ferrari.</span>
+      </button>
+      <button type="button" class="chip story-card" data-prompt="What if Alonso won the 2012 championship?">
+        <span class="story-season">2012</span>
+        <strong class="story-title">Alonso 2012 Title</strong>
+        <span class="story-twist">Replay Suzuka and Interlagos to flip a three-point title defeat.</span>
+      </button>
+      <button type="button" class="chip story-card" data-prompt="What if there were reverse grids for wet races this season?">
+        <span class="story-season">WET</span>
+        <strong class="story-title">Reverse Grid (Wet)</strong>
+        <span class="story-twist">Fastest qualifiers start at the back whenever rain hits the circuit.</span>
+      </button>
+    </div>
+
+    <!-- Modes as a grid of numbered tiles with one-line descriptions -->
+    <nav class="mode-strip mode-grid" aria-label="Simulator modes">
+      <button type="button" class="mode-link mode-tile" data-mode="quali">
+        <span class="mode-num">01</span>
+        <strong class="mode-title">Quali = Race</strong>
+        <span class="mode-desc">Score the season straight from Saturday order.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="duel">
+        <span class="mode-num">02</span>
+        <strong class="mode-title">Rare Stat Duel</strong>
+        <span class="mode-desc">Compare quali gap, tyre deg, and wet pace.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="reverse">
+        <span class="mode-num">03</span>
+        <strong class="mode-title">Reverse Grid</strong>
+        <span class="mode-desc">Flip the starting order and watch them climb.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="nodnf">
+        <span class="mode-num">04</span>
+        <strong class="mode-title">No DNFs</strong>
+        <span class="mode-desc">Add back points lost to failures and errors.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="swap">
+        <span class="mode-num">05</span>
+        <strong class="mode-title">Teammate Swap</strong>
+        <span class="mode-desc">Trade cars across the full season grid.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="archive">
+        <span class="mode-num">06</span>
+        <strong class="mode-title">Real F1 Archive</strong>
+        <span class="mode-desc">Browse official seasons and race reports (1950–2026).</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="drivers">
+        <span class="mode-num">07</span>
+        <strong class="mode-title">Driver Search</strong>
+        <span class="mode-desc">Look up portraits, stats, and head-to-heads.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile ai-mode-link" data-mode="ai" id="ai-studio-nav-btn">
+        <span class="mode-num"><span class="ai-dot-inline" id="ai-dot-inline"></span>08</span>
+        <strong class="mode-title">AI Studio (Ollama)</strong>
+        <span class="mode-desc">Optional local story writer for your results.</span>
+      </button>
+      <button type="button" class="mode-link mode-tile" data-mode="helmets" id="helmet-vault-nav-btn">
+        <span class="mode-num">09</span>
+        <strong class="mode-title">Helmet Vault</strong>
+        <span class="mode-desc">Iconic designs, stories, free photos, and real sales.</span>
+      </button>
+    </nav>
+
+    <!-- Status message -->
+    <p class="reply" id="reply" role="status" aria-live="polite"></p>
+
+    <!-- Primary result area -->
+    <section class="result-area" id="result-area" aria-live="polite" hidden></section>
+  </main>
+
+  <!-- Quieter secondary section: Title-fight labs & saved timelines -->
+  <div id="wlLabs" class="wl-shell">
+    <div class="wl-lab-bar" role="group" aria-label="Classic title-fight labs">
+      <span class="wl-lab-label">Title-fight labs:</span>
+      <button type="button" class="wl-btn" data-wl-lab="2007">2007</button>
+      <button type="button" class="wl-btn" data-wl-lab="2008">2008</button>
+      <button type="button" class="wl-btn" data-wl-lab="2016">2016</button>
+      <button type="button" class="wl-btn" data-wl-lab="2021">2021</button>
+    </div>
+    <p class="wl-note">Quick title labs are simple what-ifs: flipping one race ignores knock-on effects like Safety Cars or strategy.</p>
+    <div id="wlLabBody"></div>
+  </div>
+  <div id="wlResults" class="wl-shell" hidden></div>
+  <div id="wlSaved" class="wl-shell"></div>
+  <p id="wlAnnounce" class="wl-sr-only" role="status" aria-live="polite"></p>
+
+  <footer class="site-footer" id="site-footer">
+    <span>Unofficial fan project, not affiliated with F1 or any team.</span>
+    <span class="footer-links">
+      <button type="button" class="footer-link-btn" id="credits-open-btn">Image &amp; Logo Credits</button>
+    </span>
+  </footer>
+
+  <script src="helmets-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
