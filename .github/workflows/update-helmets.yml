@@ -1,0 +1,38 @@
+name: Update Helmet Vault Data
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-helmets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Helmet Vault updater (allowed APIs only)
+        env:
+          HELMET_API_KEY: ${{ secrets.HELMET_API_KEY }}
+        run: node scripts/update-helmets.mjs
+
+      - name: Commit only if helmets-data.js changed
+        run: |
+          if git diff --quiet helmets-data.js; then
+            echo "No changes to helmets-data.js"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add helmets-data.js
+          git commit -m "Update Helmet Vault data"
+          git push
