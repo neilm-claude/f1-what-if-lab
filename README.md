@@ -6,6 +6,8 @@ An interactive Formula One counterfactual simulator built with plain **HTML, CSS
 
 > **Live demo:** https://neilm-claude.github.io/f1-what-if-lab/
 
+![F1 What-If Lab](screenshot.png)
+
 ---
 
 ## What It Does
