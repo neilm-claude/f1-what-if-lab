@@ -6,7 +6,7 @@
    ========================================================= */
 window.HELMET_VAULT_DATA = {
   "schemaVersion": 1,
-  "lastChecked": "2026-12-31T14:29:49.303Z",
+  "lastChecked": "2027-01-01T14:56:23.796Z",
   "checkedByHandDate": "2026-12-30",
   "sources": [
     {
@@ -17,7 +17,7 @@ window.HELMET_VAULT_DATA = {
       "status": "ok",
       "reason": "Official public API; allows polite automated reads with a descriptive User-Agent header. Free-license files only (CC0 / PD / CC BY / CC BY-SA / GFDL / FAL).",
       "lastError": null,
-      "lastGoodAt": "2026-12-31T14:29:49.303Z"
+      "lastGoodAt": "2027-01-01T14:56:23.796Z"
     },
     {
       "id": "rm-sothebys",
@@ -329,7 +329,13 @@ window.HELMET_VAULT_DATA = {
         }
       ],
       "commonsQuery": "Niki Lauda helmet",
-      "commonsPhoto": null,
+      "commonsPhoto": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Niki_Lauda_helmet_Museo_Ferrari.jpg/330px-Niki_Lauda_helmet_Museo_Ferrari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Morio",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Niki_Lauda_helmet_Museo_Ferrari.jpg",
+        "title": "Niki Lauda helmet Museo Ferrari.jpg"
+      },
       "lastKnownSale": null,
       "forSaleNow": []
     },
@@ -377,7 +383,13 @@ window.HELMET_VAULT_DATA = {
         }
       ],
       "commonsQuery": "James Hunt helmet",
-      "commonsPhoto": null,
+      "commonsPhoto": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Helmet-James-Hunt-byRundvald.png/330px-Helmet-James-Hunt-byRundvald.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Rundvald",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Helmet-James-Hunt-byRundvald.png",
+        "title": "Helmet-James-Hunt-byRundvald.png"
+      },
       "lastKnownSale": null,
       "forSaleNow": []
     },
