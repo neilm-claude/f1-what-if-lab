@@ -6,7 +6,7 @@
    ========================================================= */
 window.HELMET_VAULT_DATA = {
   "schemaVersion": 1,
-  "lastChecked": "2027-01-01T14:56:23.796Z",
+  "lastChecked": "2027-01-02T13:40:56.245Z",
   "checkedByHandDate": "2026-12-30",
   "sources": [
     {
@@ -17,7 +17,7 @@ window.HELMET_VAULT_DATA = {
       "status": "ok",
       "reason": "Official public API; allows polite automated reads with a descriptive User-Agent header. Free-license files only (CC0 / PD / CC BY / CC BY-SA / GFDL / FAL).",
       "lastError": null,
-      "lastGoodAt": "2027-01-01T14:56:23.796Z"
+      "lastGoodAt": "2027-01-02T13:40:56.245Z"
     },
     {
       "id": "rm-sothebys",
@@ -647,7 +647,13 @@ window.HELMET_VAULT_DATA = {
         }
       ],
       "commonsQuery": "Kimi Raikkonen helmet",
-      "commonsPhoto": null,
+      "commonsPhoto": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kimi_Raikkonen_2009_helmet_Museo_Ferrari.jpg/330px-Kimi_Raikkonen_2009_helmet_Museo_Ferrari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Morio",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kimi_Raikkonen_2009_helmet_Museo_Ferrari.jpg",
+        "title": "Kimi Raikkonen 2009 helmet Museo Ferrari.jpg"
+      },
       "lastKnownSale": null,
       "forSaleNow": []
     },
